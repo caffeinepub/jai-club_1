@@ -1,79 +1,59 @@
+import { useState } from "react";
+
 export default function App() {
+  const [hovered, setHovered] = useState(false);
+
   return (
     <div
       style={{
         fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
-        backgroundColor: "#121212",
+        backgroundColor: "#1a1a1a",
         color: "#ffffff",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        minHeight: "100vh",
+        textAlign: "center",
         margin: 0,
+        padding: 0,
+        minHeight: "100vh",
       }}
     >
       <div
         style={{
-          textAlign: "center",
-          backgroundColor: "#1e1e1e",
-          padding: "40px",
+          maxWidth: "500px",
+          margin: "100px auto",
+          backgroundColor: "#2c2c2c",
+          padding: "30px",
           borderRadius: "15px",
-          boxShadow: "0 10px 25px rgba(0,0,0,0.5)",
-          maxWidth: "400px",
-          width: "90%",
-          border: "1px solid #333",
+          boxShadow: "0px 4px 15px rgba(0,0,0,0.5)",
         }}
       >
-        <h1
-          style={{ color: "#ffcc00", marginBottom: "10px", fontSize: "28px" }}
-        >
-          JAI CLUB
+        <h1 style={{ color: "#ffd700", marginBottom: "10px" }}>
+          Welcome to Jai Club
         </h1>
-        <p style={{ color: "#aaa", fontSize: "16px", marginBottom: "30px" }}>
-          Join now and start your journey with us!
+        <p style={{ fontSize: "16px", color: "#cccccc", marginBottom: "30px" }}>
+          Apna account banayein aur exclusive benefits ka fayda uthayein.
         </p>
-
         <a
           href="https://www.jaiclub18.com/#/register?invitationCode=34656192075"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           style={{
             display: "inline-block",
-            background: "linear-gradient(135deg, #ff9900, #ff5500)",
-            color: "white",
             textDecoration: "none",
-            padding: "15px 35px",
+            backgroundColor: hovered ? "#ffcc00" : "#ffd700",
+            color: "#1a1a1a",
+            padding: "15px 30px",
             fontSize: "18px",
             fontWeight: "bold",
-            borderRadius: "30px",
-            transition: "all 0.3s ease",
-            boxShadow: "0 4px 15px rgba(255,85,0,0.3)",
+            borderRadius: "5px",
+            transition: "background 0.3s ease",
+            boxShadow: hovered ? "0px 0px 10px #ffd700" : "none",
           }}
-          onMouseEnter={(e) => {
-            const el = e.currentTarget;
-            el.style.transform = "translateY(-3px)";
-            el.style.boxShadow = "0 6px 20px rgba(255,85,0,0.5)";
-            el.style.background = "linear-gradient(135deg, #ffaa11, #ff6611)";
-          }}
-          onMouseLeave={(e) => {
-            const el = e.currentTarget;
-            el.style.transform = "translateY(0)";
-            el.style.boxShadow = "0 4px 15px rgba(255,85,0,0.3)";
-            el.style.background = "linear-gradient(135deg, #ff9900, #ff5500)";
-          }}
-          onMouseDown={(e) => {
-            e.currentTarget.style.transform = "translateY(-1px)";
-          }}
-          onMouseUp={(e) => {
-            e.currentTarget.style.transform = "translateY(-3px)";
-          }}
+          onMouseOver={() => setHovered(true)}
+          onMouseOut={() => setHovered(false)}
+          onFocus={() => setHovered(true)}
+          onBlur={() => setHovered(false)}
         >
           Register Now
         </a>
-
-        <div style={{ marginTop: "25px", fontSize: "12px", color: "#666" }}>
-          &copy; 2026 Jai Club. All Rights Reserved.
-        </div>
       </div>
     </div>
   );
