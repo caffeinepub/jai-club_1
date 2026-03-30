@@ -1,60 +1,112 @@
 import { useState } from "react";
 
 export default function App() {
-  const [hovered, setHovered] = useState(false);
+  const [mobile, setMobile] = useState("");
+  const [password, setPassword] = useState("");
+  const [hoverLogin, setHoverLogin] = useState(false);
+
+  function handleLogin() {
+    alert("Demo login hai — backend add karna padega");
+  }
 
   return (
-    <div
-      style={{
-        fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
-        backgroundColor: "#1a1a1a",
-        color: "#ffffff",
-        textAlign: "center",
-        margin: 0,
-        padding: 0,
-        minHeight: "100vh",
-      }}
-    >
-      <div
+    <div className="login-page">
+      <div className="login-container">
+        <img
+          src="/assets/generated/jai-club-logo-transparent.dim_300x300.png"
+          alt="Jai Club Logo"
+          className="logo-glow"
+          style={{ width: 180, marginBottom: 15 }}
+        />
+
+        <h1
+          style={{
+            marginBottom: 20,
+            fontSize: 28,
+            fontWeight: "bold",
+            color: "white",
+          }}
+        >
+          Jai Club Login
+        </h1>
+
+        <div className="login-card">
+          <input
+            data-ocid="login.input"
+            type="text"
+            placeholder="Mobile Number"
+            value={mobile}
+            onChange={(e) => setMobile(e.target.value)}
+            className="login-input"
+          />
+          <input
+            data-ocid="password.input"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="login-input"
+          />
+
+          <button
+            type="button"
+            data-ocid="login.primary_button"
+            onClick={handleLogin}
+            onMouseEnter={() => setHoverLogin(true)}
+            onMouseLeave={() => setHoverLogin(false)}
+            style={{
+              width: "95%",
+              padding: "12px",
+              border: "none",
+              borderRadius: 8,
+              background: hoverLogin ? "#ff2e00" : "#ff512f",
+              color: "white",
+              fontSize: 16,
+              cursor: "pointer",
+              transition: "background 0.3s",
+              marginTop: 8,
+            }}
+          >
+            Login
+          </button>
+
+          <a
+            data-ocid="register.link"
+            href="https://www.jaiclub18.com/#/register?invitationCode=34656192075"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              marginTop: 15,
+              display: "block",
+              color: "#007bff",
+              textDecoration: "none",
+              fontWeight: "bold",
+            }}
+          >
+            Register Now
+          </a>
+        </div>
+      </div>
+
+      <footer
         style={{
-          maxWidth: "500px",
-          margin: "100px auto",
-          backgroundColor: "#2c2c2c",
-          padding: "30px",
-          borderRadius: "15px",
-          boxShadow: "0px 4px 15px rgba(0,0,0,0.5)",
+          marginTop: "auto",
+          padding: "16px",
+          fontSize: 12,
+          color: "rgba(255,255,255,0.4)",
+          textAlign: "center",
         }}
       >
-        <h1 style={{ color: "#ffd700", marginBottom: "10px" }}>
-          Welcome to Jai Club
-        </h1>
-        <p style={{ fontSize: "16px", color: "#cccccc", marginBottom: "30px" }}>
-          Apna account banayein aur exclusive benefits ka fayda uthayein.
-        </p>
+        © {new Date().getFullYear()}. Built with ❤️ using{" "}
         <a
-          href="https://www.jaiclub18.com/#/register?invitationCode=34656192075"
+          href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(window.location.hostname)}`}
           target="_blank"
           rel="noopener noreferrer"
-          style={{
-            display: "inline-block",
-            textDecoration: "none",
-            backgroundColor: hovered ? "#ffcc00" : "#ffd700",
-            color: "#1a1a1a",
-            padding: "15px 30px",
-            fontSize: "18px",
-            fontWeight: "bold",
-            borderRadius: "5px",
-            transition: "background 0.3s ease",
-            boxShadow: hovered ? "0px 0px 10px #ffd700" : "none",
-          }}
-          onMouseOver={() => setHovered(true)}
-          onMouseOut={() => setHovered(false)}
-          onFocus={() => setHovered(true)}
-          onBlur={() => setHovered(false)}
+          style={{ color: "rgba(255,255,255,0.5)", textDecoration: "none" }}
         >
-          Register Now
+          caffeine.ai
         </a>
-      </div>
+      </footer>
     </div>
   );
 }
