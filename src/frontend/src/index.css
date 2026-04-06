@@ -12,59 +12,247 @@ body {
   margin: 0;
 }
 
-.login-page {
+/* =====================
+   Design Tokens (OKLCH)
+   ===================== */
+:root {
+  --background: 0 0 0;
+  --foreground: 100 0 0;
+  --primary: 0.55 0.22 15;
+  --primary-foreground: 100 0 0;
+  --secondary: 0.15 0 0;
+  --secondary-foreground: 0.85 0 0;
+  --muted: 0.12 0 0;
+  --muted-foreground: 0.65 0 0;
+  --accent: 0.55 0.22 15;
+  --accent-foreground: 100 0 0;
+  --destructive: 0.55 0.22 15;
+  --destructive-foreground: 100 0 0;
+  --border: 0.2 0 0;
+  --input: 0.2 0 0;
+  --ring: 0.55 0.22 15;
+  --card: 0.1 0 0;
+  --card-foreground: 0.9 0 0;
+  --popover: 0.1 0 0;
+  --popover-foreground: 0.9 0 0;
+  --radius: 0.75rem;
+  --sidebar: 0.1 0 0;
+  --sidebar-foreground: 0.9 0 0;
+  --sidebar-primary: 0.55 0.22 15;
+  --sidebar-primary-foreground: 100 0 0;
+  --sidebar-accent: 0.15 0 0;
+  --sidebar-accent-foreground: 0.85 0 0;
+  --sidebar-border: 0.2 0 0;
+  --sidebar-ring: 0.55 0.22 15;
+  --chart-1: 0.55 0.22 15;
+  --chart-2: 0.65 0.18 200;
+  --chart-3: 0.75 0.15 120;
+  --chart-4: 0.6 0.2 300;
+  --chart-5: 0.7 0.16 60;
+}
+
+/* =====================
+   Background Glow Animation
+   ===================== */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =====================
+   Page Layout
+   ===================== */
+.systum-page {
   min-height: 100vh;
   font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #1e1e2f, #2c2c54);
   color: white;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+
+  /* Single smooth gradient: red left → black center → blue right */
+  background: linear-gradient(
+    to right,
+    rgba(255, 0, 60, 0.55) 0%,
+    rgba(255, 0, 60, 0.15) 25%,
+    #000000 50%,
+    rgba(0, 80, 255, 0.15) 75%,
+    rgba(0, 80, 255, 0.55) 100%
+  );
+  animation: glow-pulse 3.5s ease-in-out infinite;
 }
 
-.login-container {
-  margin-top: 60px;
+/* Remove pseudo-elements — not needed anymore */
+.systum-page::before,
+.systum-page::after {
+  display: none;
+}
+
+.systum-container {
+  padding: 30px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+  z-index: 1;
 }
 
-@keyframes glow {
-  from {
-    filter: drop-shadow(0 0 5px #00f);
+/* =====================
+   Profile Ring + Image
+   ===================== */
+.profile-ring-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.ring-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.profile-img {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* =====================
+   Title
+   ===================== */
+.systum-title {
+  margin-top: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #ff004f;
+  letter-spacing: -0.02em;
+}
+
+/* =====================
+   Timer
+   ===================== */
+@keyframes pulse-red {
+  0%,
+  100% {
+    text-shadow: 0 0 8px #ff004f, 0 0 20px #ff004f80;
   }
-  to {
-    filter: drop-shadow(0 0 20px #0ff);
+  50% {
+    text-shadow: 0 0 20px #ff004f, 0 0 40px #ff004f;
   }
 }
 
-.logo-glow {
-  animation: glow 2s infinite alternate;
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-3px);
+  }
+  40% {
+    transform: translateX(3px);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
 }
 
-.login-card {
-  background: white;
-  color: black;
-  padding: 25px;
-  border-radius: 15px;
-  width: 320px;
-  margin: 0 auto;
-  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+.systum-timer {
+  font-size: 40px;
+  font-weight: bold;
+  margin: 20px 0;
+  color: white;
+  min-width: 80px;
+  display: inline-block;
+  transition: color 0.3s;
 }
 
-.login-input {
-  width: 90%;
-  padding: 12px;
-  margin: 10px auto;
-  border-radius: 8px;
-  border: 1px solid #ccc;
+.systum-timer.timer-urgent {
+  color: #ff004f;
+  animation: pulse-red 0.8s infinite, shake 0.5s infinite;
+}
+
+.systum-timer.timer-done {
+  color: #ff004f;
+  font-size: 28px;
+  animation: pulse-red 1.5s infinite;
+}
+
+/* =====================
+   Telegram Button
+   ===================== */
+.telegram-btn {
+  display: inline-block;
+  padding: 15px 25px;
+  background: #ff004f;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.15s, box-shadow 0.3s;
+  box-shadow: 0 4px 20px #ff004f60;
+  letter-spacing: 0.01em;
+}
+
+.telegram-btn:hover {
+  background: #ff3366;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px #ff336680;
+}
+
+.telegram-btn:active {
+  transform: translateY(0);
+}
+
+/* =====================
+   Access Footer
+   ===================== */
+.access-footer {
+  margin-top: 30px;
   font-size: 14px;
-  display: block;
-  outline: none;
-  transition: border-color 0.2s;
+  color: #aaa;
+  letter-spacing: 0.02em;
 }
 
-.login-input:focus {
-  border-color: #007bff;
+/* =====================
+   Branding Footer
+   ===================== */
+.branding-footer {
+  margin-top: auto;
+  padding: 16px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.caffeine-link {
+  color: rgba(255, 255, 255, 0.45);
+  text-decoration: none;
+}
+
+.caffeine-link:hover {
+  color: rgba(255, 255, 255, 0.7);
 }
