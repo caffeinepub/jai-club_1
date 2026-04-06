@@ -57,7 +57,7 @@ body {
 @keyframes glow-pulse {
   0%,
   100% {
-    opacity: 0.7;
+    opacity: 0.8;
   }
   50% {
     opacity: 1;
@@ -79,22 +79,46 @@ body {
   position: relative;
   overflow: hidden;
 
-  /* Single smooth gradient: red left → black center → blue right */
-  background: linear-gradient(
-    to right,
-    rgba(255, 0, 60, 0.55) 0%,
-    rgba(255, 0, 60, 0.15) 25%,
-    #000000 50%,
-    rgba(0, 80, 255, 0.15) 75%,
-    rgba(0, 80, 255, 0.55) 100%
-  );
-  animation: glow-pulse 3.5s ease-in-out infinite;
+  /* Pure black base background */
+  background-color: #000000;
 }
 
-/* Remove pseudo-elements — not needed anymore */
-.systum-page::before,
+/* Red glow - left side */
+.systum-page::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at left center,
+    rgba(255, 0, 60, 0.65) 0%,
+    rgba(255, 0, 60, 0.3) 40%,
+    transparent 70%
+  );
+  animation: glow-pulse 3.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Blue glow - right side */
 .systum-page::after {
-  display: none;
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at right center,
+    rgba(0, 80, 255, 0.65) 0%,
+    rgba(0, 80, 255, 0.3) 40%,
+    transparent 70%
+  );
+  animation: glow-pulse 3.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .systum-container {
